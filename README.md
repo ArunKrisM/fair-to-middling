@@ -1,6 +1,20 @@
 # Fair to middling
 
-A forecasting game on a real satellite photo of Britain. `site/` is the whole website; `scripts/update.mjs` is the daily job that feeds it.
+The clouds over Britain on one slider: the last 24 hours as real satellite photos, then 48 hours of the Met Office forecast drawn as it would look from above. Zoom in, tap anywhere for its forecast, or see it from space.
+
+- `site/index.html` is the sky. `scripts/sky.py` builds its pictures every hour into `site/sky/`, which is published but never committed: each run copies what it can from the live site and only fetches what is new.
+- `site/guess.html` is the guessing game. `scripts/update.mjs` feeds it once a day.
+
+## Where the sky comes from
+
+| From | What | How often |
+| --- | --- | --- |
+| EUMETSAT EUMETView | One Meteosat-12 picture | Hourly |
+| Met Office UK 2 km model, open data on AWS, no key | Cloud, rain and temperature, 48 hours | When there is a new long run |
+| NASA GIBS | Clear map and city lights | Once |
+| Microsoft Planetary Computer | Sentinel-2 close-ups | Fetched by the visitor's browser when they press the button |
+
+The Met Office's open data reaches AWS a few hours after each run. It is Crown copyright, so keep the credit line.
 
 ## Put it live
 
@@ -9,7 +23,7 @@ A forecasting game on a real satellite photo of Britain. `site/` is the whole we
 3. Get a free Met Office key: register at https://datahub.metoffice.gov.uk and subscribe to **Site Specific > Global Spot** (free plan). Add it under Settings > Secrets and variables > Actions as `METOFFICE_API_KEY`. Without it everything works except the Met Office's own score.
 4. Actions > *Daily picture and publish* > Run workflow.
 
-## What it asks for each day
+## What the game asks for each day
 
 | From | What | Requests |
 | --- | --- | --- |
