@@ -1,0 +1,16 @@
+name: Sky preview (temporary)
+on: { push: { branches: [sky-preview] } }
+permissions: { contents: write }
+jobs:
+  sky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow h5py pyproj requests
+      - run: time python scripts/sky.py
+      - run: |
+          git config user.name "sky preview"; git config user.email "actions@users.noreply.github.com"
+          git add -A site && git commit -qm "Sky preview output [skip ci]" && git push -q
