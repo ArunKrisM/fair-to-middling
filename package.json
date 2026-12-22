@@ -1,0 +1,1 @@
+{"name":"fair-to-middling","private":true,"type":"module","scripts":{"update":"node scripts/update.mjs","test":"node --test"},"dependencies":{"jpeg-js":"0.4.4","satellite.js":"6.0.1"}}
